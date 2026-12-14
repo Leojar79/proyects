@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff6a00">
+<title>Mi 2026 en movimiento</title>
+<style>
+:root{--o1:#ff6a00;--o2:#ff8a1f;--o3:#ffb347;--o4:#ffd9a8;--ink:#1c0b00;--ink2:#3a1600}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#1c0b00;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#deck{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#deck::-webkit-scrollbar{display:none}
+section{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:84px 26px 64px;overflow:hidden}
+section>*{position:relative;z-index:1}
+.bg{position:absolute!important;inset:0;z-index:0!important}
+.k{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.big{font-size:clamp(78px,26vw,150px);font-weight:900;line-height:.9;letter-spacing:-.04em;margin:10px 0 6px}
+.big small{font-size:.32em;letter-spacing:0;font-weight:800;margin-left:6px}
+h2{font-size:clamp(30px,9vw,48px);font-weight:900;line-height:1;letter-spacing:-.03em}
+p.s{font-size:17px;line-height:1.35;opacity:.92;margin-top:10px;max-width:34ch}
+.chips{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.chip{background:rgba(0,0,0,.22);backdrop-filter:blur(6px);border-radius:18px;padding:12px 16px;font-size:15px;line-height:1.3;display:flex;gap:12px;align-items:center}
+.chip b{font-size:24px;font-weight:900;white-space:nowrap}
+.note{font-size:12px;opacity:.7;margin-top:14px;line-height:1.35}
+.t1{background:linear-gradient(160deg,#ff5a00,#ff9a2e 70%,#ffc76a)}
+.t2{background:linear-gradient(200deg,#e84800,#ff7a12 60%,#ffa23a)}
+.t3{background:linear-gradient(170deg,#ff8a1f,#ff5a00 55%,#c93a00)}
+.t4{background:linear-gradient(190deg,#2a1000,#7a2c00 55%,#ff6a00)}
+.t5{background:linear-gradient(160deg,#ffb347,#ff7a12 60%,#e04500)}
+.t6{background:linear-gradient(190deg,#1c0b00,#4a1c00 50%,#c94a00)}
+.t7{background:linear-gradient(165deg,#ff6a00,#ff3d00 60%,#9c2a00)}
+.t8{background:linear-gradient(180deg,#ff9a2e,#ff6a00 60%,#b83a00)}
+.t9{background:linear-gradient(200deg,#1c0b00,#5c2200 55%,#ff7a12)}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;background:#ffd08a}
+.rise{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+section.on .rise{opacity:1;transform:none}
+section.on .rise:nth-child(2){transition-delay:.08s}section.on .rise:nth-child(3){transition-delay:.18s}section.on .rise:nth-child(4){transition-delay:.3s}section.on .rise:nth-child(5){transition-delay:.42s}section.on .rise:nth-child(6){transition-delay:.54s}
+.bar{height:16px;border-radius:9px;background:rgba(0,0,0,.25);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:#fff;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.row{margin-top:18px}.row .l{display:flex;justify-content:space-between;font-weight:800;font-size:16px}
+.row .l span:last-child{font-size:22px}
+svg text{font-family:inherit}
+.pg{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;gap:4px;z-index:20;pointer-events:none}
+.pg i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}
+.pg i b{display:block;height:100%;width:0;background:#fff}
+.pg i.d b{width:100%}
+#mute{position:fixed;top:max(26px,calc(env(safe-area-inset-top) + 14px));right:14px;z-index:21;border:0;border-radius:50%;width:38px;height:38px;background:rgba(0,0,0,.35);color:#fff;font-size:18px;backdrop-filter:blur(6px)}
+#start{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#ff5a00,#ff9a2e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:14px}
+#start h1{font-size:clamp(44px,15vw,84px);font-weight:900;line-height:.92;letter-spacing:-.04em}
+#start button{margin-top:18px;border:0;border-radius:40px;padding:16px 34px;font-size:18px;font-weight:900;background:#1c0b00;color:#fff}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.14em;opacity:.7;z-index:2;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.card{background:rgba(0,0,0,.24);border-radius:18px;padding:12px 14px}
+.card .v{font-size:27px;font-weight:900;letter-spacing:-.02em}.card .a{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;opacity:.8}.card .d{font-size:12px;opacity:.75;margin-top:2px}
+.card.w{grid-column:span 2}
+.btns{display:flex;gap:10px;margin-top:14px}
+.btns button{flex:1;border:0;border-radius:30px;padding:14px;font-size:15px;font-weight:900;background:#fff;color:#c93a00}
+.btns button.g{background:rgba(0,0,0,.3);color:#fff}
+#share{width:min(62vw,calc((100dvh - 250px)*.5625));border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);align-self:center}
+body.video #start,body.video #mute,body.video .hint,body.video .btns{display:none}
+</style></head><body>
+<div id="start"><div class="k">Tu año deportivo</div><h1>Mi 2026<br>en movimiento</h1><p class="s">Desliza hacia arriba. Con sonido.</p><button id="go">Empezar ▶</button></div>
+<div class="pg" id="pg"></div><button id="mute" aria-label="Sonido">🔊</button>
+<div id="deck">
+
+<section class="t1" data-m="intro"><div class="blob" style="width:340px;height:340px;right:-120px;top:60px"></div><div class="blob" style="width:260px;height:260px;left:-90px;bottom:80px;background:#fff"></div>
+<div class="k rise">Resumen 1 ene – 12 dic 2026</div><div class="big rise" style="font-size:clamp(60px,21vw,120px)">Tu<br>2026</div><p class="s rise" style="font-size:20px"><b data-n="63"></b> entrenos en <b data-n="62"></b> días distintos. Corriste y rodaste. Esto es lo que dicen tus datos.</p><div class="hint">DESLIZA ↑</div></section>
+
+<section class="t2" data-m="horas"><div class="blob" style="width:300px;height:300px;left:-100px;top:40px"></div>
+<div class="k rise">Horas totales</div><div class="big rise"><span data-n="HOURS" data-d="1"></span><small>h</small></div><p class="s rise">en movimiento. Con las pausas incluidas, <b id="hel"></b> h desde que le diste a «iniciar».</p>
+<div class="chips rise"><div class="chip"><b id="cdias"></b><span>días enteros sin parar si las juntaras todas</span></div><div class="chip"><b id="cpelis"></b><span>películas de 2 h seguidas</span></div><div class="chip"><b id="crun"></b><span>de esas horas, corriendo · <span id="cbike"></span> en bici</span></div></div></section>
+
+<section class="t3" data-m="km"><div class="k rise">Kilómetros por deporte</div><div class="big rise" style="font-size:clamp(70px,23vw,130px)"><span data-n="KM" data-d="0"></span><small>km</small></div>
+<div class="rise"><div class="row"><div class="l"><span>🏃 Carrera · <span id="nrun"></span> salidas</span><span id="krun"></span></div><div class="bar"><i id="brun"></i></div></div>
+<div class="row"><div class="l"><span>🚴 Bicicleta · <span id="nbike"></span> salidas</span><span id="kbike"></span></div><div class="bar"><i id="bbike"></i></div></div></div>
+<div class="chips rise"><div class="chip"><b id="cmar"></b><span>maratones es lo que corriste (42,195 km c/u)</span></div><div class="chip"><b id="ccart"></b><span>Cali → Cartagena en línea recta son 780 km: ya los pasaste</span></div><div class="chip"><b id="cbog"></b><span>veces Cali → Bogotá en línea recta (307 km)</span></div></div><p class="note rise" id="noteInd"></p></section>
+
+<section class="t4" data-m="paises"><div class="k rise">Dónde has entrenado</div><h2 class="rise"><span data-n="2"></span> países</h2>
+<svg id="map" class="rise" viewBox="0 0 360 250" style="width:100%;margin-top:6px"></svg>
+<div class="chips rise"><div class="chip"><b>🇨🇴 <span id="ccol"></span></b><span>entrenos en Colombia · tu base está en Cali</span></div><div class="chip"><b>🇲🇽 <span id="cmex"></span></b><span>en México: 11 y 12 jul, con tu carrera más larga del año</span></div></div><p class="note rise" id="nogps"></p>
+<svg id="zoom" viewBox="0 0 360 150" style="display:none"></svg></section>
+
+<section class="t5" data-m="desnivel" style="color:#2a0e00"><div class="blob" style="width:320px;height:320px;right:-100px;top:30px;background:#fff"></div>
+<div class="k rise">Desnivel positivo</div><div class="big rise"><span data-n="ELEV" data-d="0"></span><small>m</small></div><p class="s rise">subidos en total: <b id="pev"></b> del Everest (8 849 m).</p>
+<svg id="mtn" class="rise" viewBox="0 0 320 120" style="width:100%;margin-top:14px"></svg>
+<div class="chips rise" style="color:#fff"><div class="chip"><b id="eb"></b><span>en bici (<span id="eper"></span> % del total)</span></div><div class="chip"><b id="er"></b><span>corriendo</span></div><div class="chip"><b id="etop"></b><span id="etopt"></span></div></div></section>
+
+<section class="t6" data-m="corazon"><div class="k rise">Frecuencia cardiaca</div><div class="big rise" style="font-size:clamp(60px,20vw,110px)">Sin<br>datos</div><p class="s rise">Tu export no incluye pulsaciones: ni en el resumen ni dentro de los archivos de cada entreno. Así que aquí no invento nada.</p>
+<div class="chips rise"><div class="chip"><b>🔥 <span id="kcal"></span></b><span>kcal estimadas por la app en tus 63 entrenos (no son del pulsómetro)</span></div><div class="chip"><span>Con un pulsómetro vinculado, tu próximo wrapped podrá traer zonas y pulso máximo.</span></div></div></section>
+
+<section class="t7" data-m="records"><div class="k rise">Tus récords de 2026</div><h2 class="rise">Lo mejor del año</h2>
+<div class="grid rise" id="rec"></div><p class="note rise">Mejores marcas de 1 km, 5 km, 10 km y 21,1 km calculadas sobre el GPS de cada carrera, dentro de salidas más largas; pueden diferir unos segundos de los «mejores esfuerzos» de la app.</p></section>
+
+<section class="t8" data-m="ficha"><div class="k rise" style="text-align:center">Ficha para historias</div><canvas id="share" class="rise" width="1080" height="1920"></canvas>
+<div class="btns rise"><button id="bshare">Compartir</button><button class="g" id="bsave">Guardar PNG</button></div></section>
+
+<section class="t9" data-m="final"><div class="k rise">Mes a mes</div><h2 class="rise">Tu año en kilómetros</h2><svg id="months" class="rise" viewBox="0 0 330 200" style="width:100%;margin-top:16px"></svg>
+<p class="s rise" id="mtxt"></p><div class="chips rise"><div class="chip"><b id="dsun"></b><span>de tus entrenos fueron en domingo: tu día favorito</span></div></div></section>
+</div>
+
+<script>
+const D=__DATA__;
+const AUDIO=__AUDIO__;
+const q=s=>document.querySelector(s),fmt=(n,d=0)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'}),
+MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fd=s=>{const[y,m,d]=s.split('-');return +d+' '+MES[+m-1]};
+const pace=(s,km)=>{const p=s/km;return Math.floor(p/60)+':'+String(Math.round(p%60)).padStart(2,'0')+' /km'};
+const hms=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const num={HOURS:D.hours_moving,KM:D.km,ELEV:D.elev};
+// ---------- textos con datos reales ----------
+q('#hel').textContent=fmt(D.hours_elapsed,1);
+q('#cdias').textContent=fmt(D.hours_moving/24,1);q('#cpelis').textContent=fmt(D.hours_moving/2,0);
+q('#crun').textContent=fmt(D.run.h,1)+' h';q('#cbike').textContent=fmt(D.bike.h,1)+' h';
+q('#nrun').textContent=D.run.n;q('#nbike').textContent=D.bike.n;q('#krun').textContent=fmt(D.run.km,1)+' km';q('#kbike').textContent=fmt(D.bike.km,1)+' km';
+const mx=Math.max(D.run.km,D.bike.km);q('#brun').dataset.w=D.run.km/mx*100;q('#bbike').dataset.w=D.bike.km/mx*100;
+q('#cmar').textContent=fmt(D.run.km/42.195,1);q('#ccart').textContent=fmt(D.km-780,0)+' km';q('#cbog').textContent=fmt(D.km/D.cmp.cali_bogota,1);
+q('#ccart').parentNode.querySelector('span').textContent='de margen sobre Cali → Cartagena en línea recta ('+fmt(D.cmp.cali_cartagena,0)+' km)';
+q('#noteInd').textContent=D.bike_ind?D.bike_ind+' salidas en bici figuran con 0 km (probablemente rodillo): suman tiempo pero no distancia.':'';
+q('#ccol').textContent=D.countries.Colombia;q('#cmex').textContent=D.countries.Mexico;
+q('#nogps').textContent=D.nogps+' entrenos no traen GPS y no se asignan a ningún país.';
+q('#pev').textContent=fmt(D.elev/8849*100,0)+' %';q('#eb').textContent=fmt(D.bike.elev,0)+' m';q('#er').textContent=fmt(D.run.elev,0)+' m';q('#eper').textContent=fmt(D.bike.elev/D.elev*100,0);
+q('#etop').textContent=fmt(D.top_climb.m,0)+' m';q('#etopt').textContent='tu día más montañoso: '+fd(D.top_climb.d)+', en bici ('+fmt(D.top_climb.km,1)+' km)';
+q('#kcal').textContent=fmt(D.cal,0);
+const dom=D.weekdays[6];q('#dsun').textContent=dom+' de '+D.n;
+const bm=D.month_km.indexOf(Math.max(...D.month_km));const NM=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+q('#mtxt').textContent='Tu mes más fuerte fue '+NM[bm]+': '+fmt(D.month_km[bm],0)+' km en '+D.months[bm]+' salidas. El más tranquilo, septiembre con '+fmt(D.month_km[8],0)+' km.';
+// récords
+const R=[['Carrera más larga',fmt(D.longest_run.km,1)+' km',fd(D.longest_run.d)+' · México · '+hms(D.longest_run.h),1],
+['Salida en bici más larga',fmt(D.longest_ride.km,1)+' km',fd(D.longest_ride.d)+' · '+hms(D.longest_ride.h),1],
+['Mejor 1 km',pace(D.b1k.s,1),fd(D.b1k.d)],['Mejor 5 km',hms(D.b5k.s),pace(D.b5k.s,5)+' · '+fd(D.b5k.d)],
+['Mejor 10 km',hms(D.b10k.s),pace(D.b10k.s,10)+' · '+fd(D.b10k.d)],['Mejor 21,1 km',hms(D.bhm.s),pace(D.bhm.s,21.0975)+' · '+fd(D.bhm.d)],
+['Velocidad máx. en bici',fmt(D.top_speed.kmh,1)+' km/h',fd(D.top_speed.d)],['Racha más larga',D.streak+' días',D.active_days+' días activos en el año']];
+q('#rec').innerHTML=R.map(r=>`<div class="card${r[3]?' w':''}"><div class="a">${r[0]}</div><div class="v">${r[1]}</div><div class="d">${r[2]}</div></div>`).join('');
+// ---------- mapa ----------
+(function(){const svg=q('#map');const X=lon=>(lon+120)/55*360,Y=lat=>(32-lat)/38*250*1.0;
+let h='';for(const[n,ps]of Object.entries(D.polys)){const hot=D.countries[n==='Mexico'?'Mexico':n];for(const p of ps)h+=`<path d="M${p.map(c=>X(c[0]).toFixed(1)+' '+Y(c[1]).toFixed(1)).join('L')}Z" fill="${hot?'rgba(255,255,255,.5)':'rgba(255,255,255,.14)'}" stroke="rgba(255,255,255,.55)" stroke-width=".6"/>`}
+const pin=(lat,lon,t,dx)=>`<circle cx="${X(lon)}" cy="${Y(lat)}" r="9" fill="#ff6a00" opacity=".35"><animate attributeName="r" values="4;13;4" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${X(lon)}" cy="${Y(lat)}" r="4" fill="#fff"/><text x="${X(lon)+dx}" y="${Y(lat)+4}" font-size="11" font-weight="800" fill="#fff" text-anchor="${dx<0?'end':'start'}">${t}</text>`;
+svg.innerHTML=h+pin(3.45,-76.53,'Cali',-10)+pin(19.43,-99.13,'Ciudad de México',10)})();
+// ---------- montaña desnivel ----------
+q('#mtn').innerHTML=`<path d="M0 120L70 50L100 80L170 8L230 70L260 45L320 120Z" fill="rgba(255,255,255,.35)"/><path d="M0 120L70 50L100 80L170 8L230 70L260 45L320 120Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="0" y="${120-112*Math.min(1,D.elev/8849)}" width="320" height="${112*Math.min(1,D.elev/8849)+8}" fill="#1c0b00" opacity=".55"/><text x="12" y="${120-112*Math.min(1,D.elev/8849)-5}" font-size="11" font-weight="800" fill="#2a0e00">tu año: ${fmt(D.elev,0)} m</text><text x="316" y="14" font-size="11" font-weight="800" fill="#2a0e00" text-anchor="end">Everest 8 849 m</text>`;
+// ---------- meses ----------
+(function(){const m=D.month_km,mx=Math.max(...m);let h='';const L='EFMAMJJASOND';
+m.forEach((v,i)=>{const hh=v/mx*150,x=8+i*26.5;h+=`<rect x="${x}" y="${170-hh}" width="20" height="${hh}" rx="5" fill="${i==m.indexOf(mx)?'#fff':'rgba(255,255,255,.5)'}"/><text x="${x+10}" y="188" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${L[i]}</text>`+(v>=m[m.length-1]&&v>60?`<text x="${x+10}" y="${165-hh}" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">${fmt(v,0)}</text>`:'')});
+q('#months').innerHTML=h})();
+// ---------- ficha ----------
+function drawShare(){const c=q('#share'),g=c.getContext('2d'),W=1080,H=1920;
+const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#ff5a00');gr.addColorStop(.6,'#ff9a2e');gr.addColorStop(1,'#ffc76a');g.fillStyle=gr;g.fillRect(0,0,W,H);
+g.globalAlpha=.25;g.fillStyle='#fff';g.beginPath();g.arc(940,300,330,0,7);g.fill();g.beginPath();g.arc(80,1600,280,0,7);g.fill();g.globalAlpha=1;
+g.fillStyle='#1c0b00';g.font='900 40px system-ui';g.fillText('MI AÑO EN MOVIMIENTO',80,150);
+g.font='900 250px system-ui';g.fillText('2026',70,400);
+g.fillStyle='#fff';g.font='900 230px system-ui';g.fillText(fmt(D.km,0),70,720);g.font='900 60px system-ui';g.fillText('km entre carrera y bici',80,800);
+const items=[[fmt(D.hours_moving,1),'horas en movimiento'],[fmt(D.run.km,0)+' km','corriendo ('+D.run.n+' salidas)'],[fmt(D.bike.km,0)+' km','en bici ('+D.bike.n+' salidas)'],[fmt(D.elev,0)+' m','de desnivel positivo'],['2 países','Colombia y México'],[fmt(D.longest_run.km,1)+' km','mi carrera más larga']];
+items.forEach((it,i)=>{const x=70+(i%2)*470,y=900+Math.floor(i/2)*270;g.fillStyle='rgba(28,11,0,.82)';g.beginPath();g.roundRect(x,y,440,240,40);g.fill();g.fillStyle='#fff';g.font='900 70px system-ui';g.fillText(it[0],x+34,y+110);g.font='700 34px system-ui';g.globalAlpha=.85;g.fillText(it[1],x+34,y+170);g.globalAlpha=1});
+g.fillStyle='#1c0b00';g.font='700 34px system-ui';g.fillText('Datos reales de mi export · 1 ene – 12 dic 2026',80,1830)}
+drawShare();
+const blob=()=>new Promise(r=>q('#share').toBlob(r,'image/png'));
+q('#bsave').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(await blob());a.download='mi-2026-wrapped.png';a.click()};
+q('#bshare').onclick=async()=>{const f=new File([await blob()],'mi-2026-wrapped.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f],title:'Mi 2026 en movimiento'})}catch(e){}else q('#bsave').click()};
+// ---------- animación ----------
+const secs=[...document.querySelectorAll('section')],pg=q('#pg');
+pg.innerHTML=secs.map(()=>'<i><b></b></i>').join('');
+function countup(el){const key=el.dataset.n,t=num[key]!==undefined?num[key]:+key,d=+(el.dataset.d||0);const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=fmt(t*e,d);if(p<1)requestAnimationFrame(f)})(t0)}
+function enter(i){secs[i].classList.add('on');secs[i].querySelectorAll('[data-n]').forEach(countup);secs[i].querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%');
+[...pg.children].forEach((p,k)=>p.classList.toggle('d',k<=i));music(i)}
+let cur=-1;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=secs.indexOf(e.target);if(i!==cur){cur=i;enter(i)}}}),{threshold:.6,root:q('#deck')});secs.forEach(s=>io.observe(s));
+// ---------- música ----------
+let ctx,gain,src,muted=false,bufs={},on=false;
+async function load(){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination);
+await Promise.all(Object.entries(AUDIO).map(async([k,v])=>{const ab=await fetch('data:audio/mpeg;base64,'+v).then(r=>r.arrayBuffer());bufs[k]=await ctx.decodeAudioData(ab)}))}
+let last=null;
+function music(i){if(!on)return;const k=secs[i].dataset.m;if(k===last)return;last=k;const g=ctx.createGain();g.gain.value=0;g.connect(gain);const s=ctx.createBufferSource();s.buffer=bufs[k];s.loop=true;s.connect(g);s.start();const t=ctx.currentTime;g.gain.linearRampToValueAtTime(.9,t+.8);
+if(src){const o=src;o.g.gain.cancelScheduledValues(t);o.g.gain.setValueAtTime(o.g.gain.value,t);o.g.gain.linearRampToValueAtTime(0,t+.8);setTimeout(()=>o.s.stop(),900)}src={s,g}}
+q('#go').onclick=async()=>{q('#start').style.display='none';try{await load();on=true;music(Math.max(cur,0))}catch(e){console.warn(e)}};
+q('#mute').onclick=()=>{muted=!muted;if(ctx)gain.gain.value=muted?0:1;q('#mute').textContent=muted?'🔇':'🔊'};
+// modo vídeo (grabación): ?video
+if(location.search.includes('video')){document.body.classList.add('video');document.documentElement.style.zoom=2;const st=document.createElement('style');st.textContent='#deck,section{height:960px!important}html,body{height:960px}';document.head.appendChild(st);q('#start').style.display='none'}
+</script></body></html>
